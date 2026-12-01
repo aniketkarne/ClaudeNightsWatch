@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell syntax check
+        run: |
+          status=0
+          for f in $(git ls-files '*.sh') commands/bin/nights-watch; do
+            bash -n "$f" || status=1
+          done
+          exit $status
+
+      - name: Plugin structure suite
+        run: bash test/test-plugin-comprehensive.sh
+
+      - name: Setup wizard tests
+        run: bash test/test-setup-schedule.sh
