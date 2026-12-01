@@ -14,6 +14,34 @@ MANAGER_SCRIPT="$(cd "$(dirname "$0")" && pwd)/claude-nights-watch-manager.sh"
 TASK_FILE="task.md"
 RULES_FILE="rules.md"
 
+usage() {
+    echo "Usage: setup-nights-watch.sh"
+    echo ""
+    echo "Interactive setup for Claude Nights Watch: creates task.md and rules.md"
+    echo "in the current directory and optionally starts the daemon."
+    echo ""
+    echo "Options:"
+    echo "  -h, --help    Show this help message and exit"
+    echo ""
+    echo "Environment variables:"
+    echo "  CLAUDE_NIGHTS_WATCH_DIR  Directory containing task.md and rules.md"
+    echo "  EDITOR                   Editor for reviewing files (default: nano)"
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+    "")
+        ;;
+    *)
+        echo "Unknown option: $1" >&2
+        usage >&2
+        exit 1
+        ;;
+esac
+
 print_header() {
     echo -e "${BLUE}================================${NC}"
     echo -e "${BLUE}Claude Nights Watch Setup${NC}"
@@ -150,6 +178,7 @@ setup_daemon() {
     echo "=== Daemon Configuration ==="
     echo ""
     
+    START_ARGS=()
     read -p "Do you want to start the daemon after setup? (y/n) " -n 1 -r
     echo
     START_NOW=$REPLY
@@ -161,9 +190,9 @@ setup_daemon() {
         if [[ $REPLY =~ ^[Yy]$ ]]; then
             echo "Enter start time (HH:MM for today, or YYYY-MM-DD HH:MM):"
             read START_TIME
-            START_ARGS="--at $START_TIME"
-        else
-            START_ARGS=""
+            # Keep the time as a single argument even when it contains a
+            # space ('YYYY-MM-DD HH:MM') - the manager reads it from $3.
+            START_ARGS=(--at "$START_TIME")
         fi
     fi
 }
@@ -212,7 +241,7 @@ main() {
     # Start daemon if requested
     if [[ $START_NOW =~ ^[Yy]$ ]]; then
         echo "Starting daemon..."
-        "$MANAGER_SCRIPT" start $START_ARGS
+        "$MANAGER_SCRIPT" start "${START_ARGS[@]}"
     else
         echo "To start the daemon later, run:"
         echo "  ./claude-nights-watch-manager.sh start"

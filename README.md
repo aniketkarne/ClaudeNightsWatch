@@ -1,6 +1,7 @@
 # Claude Nights Watch 🌙
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Tests](https://github.com/aniketkarne/ClaudeNightsWatch/actions/workflows/tests.yml/badge.svg)](https://github.com/aniketkarne/ClaudeNightsWatch/actions/workflows/tests.yml)
 [![Shell Script](https://img.shields.io/badge/Language-Shell-green.svg)](https://www.gnu.org/software/bash/)
 [![Claude Code Plugin](https://img.shields.io/badge/Plugin-Ready-blue.svg)](https://docs.anthropic.com/claude-code)
 [![GitHub stars](https://img.shields.io/github/stars/aniketkarne/ClaudeNightsWatch.svg?style=social&label=Star)](https://github.com/aniketkarne/ClaudeNightsWatch)
@@ -368,7 +369,6 @@ claude-nights-watch/
 ├── LICENSE                            # MIT License
 ├── CONTRIBUTING.md                    # Contribution guidelines
 ├── CHANGELOG.md                       # Version history
-├── SUMMARY.md                         # Project summary
 ├── .gitignore                         # Git ignore file
 ├── .github/                           # GitHub templates
 │   ├── ISSUE_TEMPLATE/
@@ -433,7 +433,14 @@ cd test
 
 # Run simple functionality test
 ./test-simple.sh
+
+# Run setup wizard CLI tests
+./test-setup-schedule.sh
 ```
+
+The plugin structure suite and the setup wizard tests also run automatically
+in GitHub Actions (`.github/workflows/tests.yml`) on every push and pull
+request, on both Linux and macOS.
 
 ### Original Daemon Testing (Legacy)
 
