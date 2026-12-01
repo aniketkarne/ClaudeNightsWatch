@@ -7,6 +7,9 @@ This directory contains test scripts and sample files for testing Claude Nights 
 ### Scripts
 - `test-immediate-execution.sh` - Run a single task immediately without waiting for the 5-hour window
 - `test-simple.sh` - Quick test with a simple task to verify basic functionality
+- `test-plugin-comprehensive.sh` - Plugin structure validation (runs in CI on Linux and macOS)
+- `test-functional-realworld.sh` - Functional and real-world workflow testing
+- `test-setup-schedule.sh` - Setup wizard CLI tests: `--help` and `--at` argument passing (runs in CI)
 
 ### Sample Tasks
 - `test-task-simple.md` - Simple file creation task for basic testing
