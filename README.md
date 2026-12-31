@@ -281,6 +281,19 @@ Automatic integration with Claude Code sessions:
 - **SessionEnd**: Prompts to start daemon if tasks are configured
 - **PostToolUse**: Logs file modifications for audit trail
 
+The PostToolUse hook records every `Write`, `Edit` and `NotebookEdit` call to
+`logs/nights-watch-activity.log` in the task directory, one line per
+operation, as `[YYYY-MM-DD HH:MM:SS] <tool>: <path>`:
+
+```
+[2026-01-15 09:30:12] Write: /project/src/app.py
+[2026-01-15 09:30:40] Edit: /project/README.md
+```
+
+Claude Code passes hook input as JSON on stdin, so the hook reads the tool
+name and file path from there. It uses `jq` when available and falls back to
+`sed` otherwise, and never blocks or prints to the session.
+
 These hooks run silently in the background, enhancing your workflow.
 
 ## 🔧 How It Works
