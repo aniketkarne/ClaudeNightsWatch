@@ -1,0 +1,42 @@
+name: Activity hook contract
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  activity-hook:
+    name: PostToolUse activity hook (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            brew install shellcheck
+          else
+            sudo apt-get update
+            sudo apt-get install -y shellcheck
+          fi
+
+      - name: Syntax check
+        run: |
+          bash -n hooks/scripts/log-file-changes.sh
+          bash -n test/test-activity-hook.sh
+
+      - name: Lint
+        run: shellcheck --severity=warning hooks/scripts/log-file-changes.sh test/test-activity-hook.sh
+
+      - name: hooks.json is valid JSON
+        run: jq empty hooks/hooks.json
+
+      - name: Activity hook contract tests
+        run: bash test/test-activity-hook.sh
